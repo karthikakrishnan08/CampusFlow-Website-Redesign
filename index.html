@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyStudyLife — Student Planner &amp; Academic Organizer (UI Redesign)</title>
+  <meta
+    name="description"
+    content="A clean, student-first planner redesign for managing class timetables, assignments, exams, study sessions, and reminders across web and mobile."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Non-Obstructive Top Consent Strip (Addresses HE-01 without covering any content or controls) -->
+  <aside
+    class="cookie-banner"
+    id="cookie-banner"
+    role="region"
+    aria-label="Cookie preferences"
+  >
+    <div class="container cookie-inner">
+      <p class="cookie-text">
+        We use essential cookies to keep this student planner experience running smoothly.
+      </p>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-ghost btn-xs" id="cookie-essential">
+          Essential Only
+        </button>
+        <button type="button" class="btn btn-primary btn-xs" id="cookie-accept">
+          Accept
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 1. Compact Sticky Navigation Header (Addresses HE-03 & HE-07) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="MyStudyLife Home">
+        <img
+          src="assets/logo-mark.svg"
+          alt=""
+          width="34"
+          height="34"
+          class="brand-mark"
+        />
+        <span class="brand-name">MyStudyLife</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#for-students" class="nav-link">For Students</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          data-open-modal="signin"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          data-open-modal="signup"
+        >
+          Get Started
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg class="menu-icon menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg class="menu-icon menu-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-inner">
+        <nav aria-label="Mobile Navigation">
+          <ul class="mobile-nav-list">
+            <li><a href="#features" class="mobile-nav-link">Features</a></li>
+            <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+            <li><a href="#for-students" class="mobile-nav-link">For Students</a></li>
+            <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-nav-actions">
+          <button
+            type="button"
+            class="btn btn-secondary btn-full"
+            data-open-modal="signin"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-full"
+            data-open-modal="signup"
+          >
+            Get Started Free
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section (Addresses HE-02, HE-05, HE-07) -->
+    <section class="hero-section" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow-pill">Student Productivity Planner</span>
+          <h1 class="hero-title" id="hero-title">
+            Plan every class, deadline, and exam in one calm workspace.
+          </h1>
+          <p class="hero-subtitle">
+            Built for students managing busy semesters. Keep your weekly or rotating timetable, tasks, exam countdowns, and revision reminders synced across web browsers, iOS, and Android—without cluttered spreadsheets.
+          </p>
+
+          <div class="hero-cta-group">
+            <button
+              type="button"
+              class="btn btn-primary btn-lg"
+              data-open-modal="signup"
+            >
+              Get Started Free
+            </button>
+            <a href="#preview" class="btn btn-secondary btn-lg">
+              Explore Product Preview
+            </a>
+          </div>
+
+          <ul class="hero-highlights" aria-label="Core student planner highlights">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Free core planner (up to 5 active tasks)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Web, iOS &amp; Android sync</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Rotating &amp; weekly schedules</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Student Planner Dashboard Preview -->
+        <div class="hero-preview-wrap">
+          <div class="planner-mockup" aria-label="Sample student planner dashboard preview">
+            <div class="mockup-topbar">
+              <div class="mockup-window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mockup-label">Today &middot; Monday, Week A</span>
+              <span class="mockup-pill">Sample Data</span>
+            </div>
+
+            <div class="mockup-body">
+              <div class="mockup-stat-row">
+                <div class="mockup-stat-card">
+                  <span class="stat-kicker">Classes Today</span>
+                  <strong class="stat-num">3 Sessions</strong>
+                </div>
+                <div class="mockup-stat-card">
+                  <span class="stat-kicker">Due This Week</span>
+                  <strong class="stat-num">2 Tasks</strong>
+                </div>
+                <div class="mockup-stat-card is-accent">
+                  <span class="stat-kicker">Next Exam</span>
+                  <strong class="stat-num">6 Days</strong>
+                </div>
+              </div>
+
+              <div class="mockup-panel">
+                <div class="mockup-panel-head">
+                  <span>Today's Timetable</span>
+                  <span class="panel-meta">Fall Term</span>
+                </div>
+                <ul class="mockup-schedule-list">
+                  <li class="schedule-row is-active">
+                    <span class="schedule-time">09:00</span>
+                    <div class="schedule-info">
+                      <strong>CS201 &middot; Data Structures</strong>
+                      <span>Lecture Hall B-204</span>
+                    </div>
+                    <span class="tag tag-blue">Now</span>
+                  </li>
+                  <li class="schedule-row">
+                    <span class="schedule-time">11:30</span>
+                    <div class="schedule-info">
+                      <strong>MATH204 &middot; Linear Algebra</strong>
+                      <span>Room 108 &middot; Seminar</span>
+                    </div>
+                    <span class="tag tag-neutral">11:30 AM</span>
+                  </li>
+                  <li class="schedule-row">
+                    <span class="schedule-time">14:00</span>
+                    <div class="schedule-info">
+                      <strong>CHEM110 &middot; Lab Session</strong>
+                      <span>Science Block L2</span>
+                    </div>
+                    <span class="tag tag-cyan">Lab</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mockup-panel">
+                <div class="mockup-panel-head">
+                  <span>Upcoming Deadlines</span>
+                  <span class="panel-meta">Prioritized</span>
+                </div>
+                <div class="mockup-task-row">
+                  <span class="task-dot is-blue" aria-hidden="true"></span>
+                  <span class="task-name">Algorithm Complexity Worksheet</span>
+                  <span class="task-due">Tomorrow</span>
+                </div>
+                <div class="mockup-task-row">
+                  <span class="task-dot is-purple" aria-hidden="true"></span>
+                  <span class="task-name">Linear Algebra Midterm Prep</span>
+                  <span class="task-due">In 6 days</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Student-Focused Value / Benefits Strip (No fabricated stats/testimonials) -->
+    <section class="benefits-strip" aria-label="Core planner advantages">
+      <div class="container">
+        <div class="strip-grid">
+          <div class="strip-item">
+            <div class="strip-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="strip-title">Academic-First Structure</h2>
+              <p class="strip-text">Designed around semesters, subjects, and exams—not generic calendar events.</p>
+            </div>
+          </div>
+
+          <div class="strip-item">
+            <div class="strip-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="strip-title">Cross-Device Continuity</h2>
+              <p class="strip-text">Check your schedule on phone between lectures or plan in a web browser at night.</p>
+            </div>
+          </div>
+
+          <div class="strip-item">
+            <div class="strip-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 15" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="strip-title">Zero Template Overhead</h2>
+              <p class="strip-text">Start organizing in minutes without building databases from a blank page.</p>
+            </div>
+          </div>
+
+          <div class="strip-item">
+            <div class="strip-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="strip-title">Calm Deadline Alerts</h2>
+              <p class="strip-text">Focused reminders for classes and due dates without constant alert noise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Features Section with Visual Illustrations (Addresses HE-04) -->
+    <section class="section section-tinted" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Core Features</span>
+          <h2 class="section-title" id="features-heading">
+            Everything you need to run your semester smoothly
+          </h2>
+          <p class="section-subtitle">
+            See every key workflow at a glance—with visual schedules, task tracking, exam countdowns, and focus planning built directly for student life.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card feature-card-wide">
+            <div class="feature-visual">
+              <img
+                src="assets/feature-timetable.svg"
+                alt="Visual preview of a color-coded weekly and rotating student timetable"
+                width="320"
+                height="180"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="feature-badge">Schedule</span>
+              <h3 class="feature-title">Timetable Management</h3>
+              <p class="feature-desc">
+                Build standard weekly or rotating (Week A / Week B and block) timetables with color-coded subjects, room numbers, and term holiday rules.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-visual">
+              <img
+                src="assets/feature-assignments.svg"
+                alt="Visual preview of assignment list with status tags and due dates"
+                width="320"
+                height="180"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="feature-badge">Coursework</span>
+              <h3 class="feature-title">Assignment Tracking</h3>
+              <p class="feature-desc">
+                Log homework, essays, and project tasks linked to each subject (up to 5 active tasks free, or unlimited with optional MSL+).
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-visual">
+              <img
+                src="assets/feature-exams.svg"
+                alt="Visual preview of exam countdown card with room and seat details"
+                width="320"
+                height="180"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="feature-badge">Assessments</span>
+              <h3 class="feature-title">Exam Planning</h3>
+              <p class="feature-desc">
+                Keep exam dates, times, building rooms, and seat details alongside automated countdowns so revision stays ahead of test day.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-visual">
+              <img
+                src="assets/feature-study.svg"
+                alt="Visual preview of study planner with focus timer and revision blocks"
+                width="320"
+                height="180"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="feature-badge">Focus</span>
+              <h3 class="feature-title">Study Planning</h3>
+              <p class="feature-desc">
+                Schedule focused study sessions with a built-in Pomodoro focus timer, or generate custom revision plans with Scout AI in MSL+.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-visual">
+              <img
+                src="assets/feature-reminders.svg"
+                alt="Visual preview of class and deadline notification cards"
+                width="320"
+                height="180"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="feature-badge">Alerts</span>
+              <h3 class="feature-title">Reminders &amp; Notifications</h3>
+              <p class="feature-desc">
+                Receive timely nudges before lectures, assignments, and exams—while automatically pausing class alerts during entered holidays.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Product Preview Section -->
+    <section class="section" id="preview" aria-labelledby="preview-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Preview</span>
+          <h2 class="section-title" id="preview-heading">
+            Inspect the planner views before you sign up
+          </h2>
+          <p class="section-subtitle">
+            Switch between the Timetable, Assignment List, and Weekly Overview tabs below. All entries shown are sample data in a simulated UI preview.
+          </p>
+        </div>
+
+        <div class="preview-shell">
+          <div class="preview-tabs" role="tablist" aria-label="Product preview views">
+            <button
+              type="button"
+              class="preview-tab is-active"
+              role="tab"
+              id="tab-timetable"
+              aria-selected="true"
+              aria-controls="panel-timetable"
+              data-preview-tab="timetable"
+            >
+              Timetable Preview
+            </button>
+            <button
+              type="button"
+              class="preview-tab"
+              role="tab"
+              id="tab-assignments"
+              aria-selected="false"
+              aria-controls="panel-assignments"
+              data-preview-tab="assignments"
+            >
+              Assignment List
+            </button>
+            <button
+              type="button"
+              class="preview-tab"
+              role="tab"
+              id="tab-overview"
+              aria-selected="false"
+              aria-controls="panel-overview"
+              data-preview-tab="overview"
+            >
+              Weekly Overview
+            </button>
+          </div>
+
+          <!-- Panel 1: Timetable Preview -->
+          <div
+            class="preview-panel"
+            id="panel-timetable"
+            role="tabpanel"
+            aria-labelledby="tab-timetable"
+          >
+            <div class="preview-panel-header">
+              <div>
+                <h3 class="preview-panel-title">Week A &middot; Class Timetable</h3>
+                <p class="preview-panel-meta">Sample Semester Schedule &middot; Monday – Thursday</p>
+              </div>
+              <span class="badge-soft">Rotating Schedule Enabled</span>
+            </div>
+
+            <div class="timetable-columns">
+              <div class="day-column">
+                <div class="day-head">Monday</div>
+                <div class="slot-card is-blue">
+                  <span class="slot-time">09:00 – 10:00</span>
+                  <strong>CS201 Data Structures</strong>
+                  <span class="slot-room">Hall B-204 &middot; Lecture</span>
+                </div>
+                <div class="slot-card is-cyan">
+                  <span class="slot-time">11:30 – 12:30</span>
+                  <strong>MATH204 Linear Algebra</strong>
+                  <span class="slot-room">Room 108 &middot; Seminar</span>
+                </div>
+              </div>
+
+              <div class="day-column">
+                <div class="day-head">Tuesday</div>
+                <div class="slot-card is-purple">
+                  <span class="slot-time">10:00 – 12:00</span>
+                  <strong>CHEM110 Organic Lab</strong>
+                  <span class="slot-room">Science L2 &middot; Lab</span>
+                </div>
+                <div class="slot-card is-blue">
+                  <span class="slot-time">14:30 – 15:30</span>
+                  <strong>ENG202 Technical Writing</strong>
+                  <span class="slot-room">Humanities 3B</span>
+                </div>
+              </div>
+
+              <div class="day-column">
+                <div class="day-head">Wednesday</div>
+                <div class="slot-card is-blue">
+                  <span class="slot-time">09:00 – 10:00</span>
+                  <strong>CS201 Data Structures</strong>
+                  <span class="slot-room">Hall B-204 &middot; Lecture</span>
+                </div>
+                <div class="slot-card is-soft">
+                  <span class="slot-time">13:00 – 14:30</span>
+                  <strong>Revision Session: Midterm Prep</strong>
+                  <span class="slot-room">Library Quiet Zone</span>
+                </div>
+              </div>
+
+              <div class="day-column">
+                <div class="day-head">Thursday</div>
+                <div class="slot-card is-cyan">
+                  <span class="slot-time">11:30 – 12:30</span>
+                  <strong>MATH204 Linear Algebra</strong>
+                  <span class="slot-room">Room 108 &middot; Tutorial</span>
+                </div>
+                <div class="slot-card is-purple">
+                  <span class="slot-time">15:00 – 16:30</span>
+                  <strong>CS201 Coding Lab</strong>
+                  <span class="slot-room">Computing Lab 1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Assignment List Preview -->
+          <div
+            class="preview-panel"
+            id="panel-assignments"
+            role="tabpanel"
+            aria-labelledby="tab-assignments"
+            hidden
+          >
+            <div class="preview-panel-header">
+              <div>
+                <h3 class="preview-panel-title">Coursework &amp; Deadlines</h3>
+                <p class="preview-panel-meta">Simulated prototype list with sample data—click any checkbox to toggle preview status (not saved)</p>
+              </div>
+              <span class="badge-soft" id="assignment-progress-label">1 of 4 completed</span>
+            </div>
+
+            <ul class="sample-task-list" id="sample-task-list">
+              <li class="sample-task-item">
+                <label class="task-check-label">
+                  <input type="checkbox" class="task-checkbox" />
+                  <span class="task-check-box" aria-hidden="true"></span>
+                  <span class="task-details">
+                    <strong>Algorithm Complexity Worksheet</strong>
+                    <small>CS201 Data Structures &middot; Assignment</small>
+                  </span>
+                </label>
+                <span class="due-pill is-urgent">Due Tomorrow</span>
+              </li>
+
+              <li class="sample-task-item">
+                <label class="task-check-label">
+                  <input type="checkbox" class="task-checkbox" />
+                  <span class="task-check-box" aria-hidden="true"></span>
+                  <span class="task-details">
+                    <strong>Titration Lab Observation Report</strong>
+                    <small>CHEM110 Organic Lab &middot; Lab Report</small>
+                  </span>
+                </label>
+                <span class="due-pill">Due in 3 days</span>
+              </li>
+
+              <li class="sample-task-item">
+                <label class="task-check-label">
+                  <input type="checkbox" class="task-checkbox" />
+                  <span class="task-check-box" aria-hidden="true"></span>
+                  <span class="task-details">
+                    <strong>Eigenvalues Problem Set #4</strong>
+                    <small>MATH204 Linear Algebra &middot; Practice</small>
+                  </span>
+                </label>
+                <span class="due-pill">Due Friday</span>
+              </li>
+
+              <li class="sample-task-item is-done">
+                <label class="task-check-label">
+                  <input type="checkbox" class="task-checkbox" checked />
+                  <span class="task-check-box" aria-hidden="true"></span>
+                  <span class="task-details">
+                    <strong>Technical Abstract Outline</strong>
+                    <small>ENG202 Technical Writing &middot; Draft</small>
+                  </span>
+                </label>
+                <span class="due-pill is-completed">Completed</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Panel 3: Weekly Academic Overview -->
+          <div
+            class="preview-panel"
+            id="panel-overview"
+            role="tabpanel"
+            aria-labelledby="tab-overview"
+            hidden
+          >
+            <div class="preview-panel-header">
+              <div>
+                <h3 class="preview-panel-title">Weekly Academic Overview</h3>
+                <p class="preview-panel-meta">Sample weekly summary combining classes, assignments, exams, and revision sessions</p>
+              </div>
+              <span class="badge-soft">Sample Data &middot; Week 8</span>
+            </div>
+
+            <div class="overview-grid">
+              <div class="overview-card">
+                <span class="overview-label">Scheduled Classes</span>
+                <strong class="overview-metric">14 Hours</strong>
+                <p class="overview-note">Across 4 active courses with Week A labs automatically included.</p>
+              </div>
+              <div class="overview-card">
+                <span class="overview-label">Active Assignments</span>
+                <strong class="overview-metric">3 Pending</strong>
+                <p class="overview-note">Sorted by urgency so tomorrow's worksheet sits at the top.</p>
+              </div>
+              <div class="overview-card">
+                <span class="overview-label">Exam Countdown</span>
+                <strong class="overview-metric">MATH204 &middot; 6 Days</strong>
+                <p class="overview-note">Main Auditorium &middot; 09:30 AM &middot; Revision blocks scheduled.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How It Works Section -->
+    <section class="section section-tinted" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title" id="how-heading">
+            Get organized in three simple steps
+          </h2>
+          <p class="section-subtitle">
+            No complex templates or manual spreadsheets—just add your classes and start planning right away.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3 class="step-title">Set up your term &amp; timetable</h3>
+            <p class="step-desc">
+              Enter your semester dates, add your subjects, and map out weekly or rotating class timings in minutes.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3 class="step-title">Capture deadlines &amp; exam dates</h3>
+            <p class="step-desc">
+              Add assignments, lab reports, and exam rooms as they are announced so every due date stays in one view.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3 class="step-title">Follow calm study reminders</h3>
+            <p class="step-desc">
+              Use focused study sessions and timely notifications to stay ahead of deadlines across phone and web browser.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Student Benefits & Clear Audience Separation (Addresses HE-05) -->
+    <section class="section" id="for-students" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built For Students</span>
+          <h2 class="section-title" id="benefits-heading">
+            Designed around real student academic routines
+          </h2>
+          <p class="section-subtitle">
+            Every view prioritizes what individual students need day-to-day—keeping your week structured without stealing focus from studying.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <h3 class="benefit-title">Organized Study Routine</h3>
+            <p class="benefit-desc">
+              Connect upcoming exams and coursework to planned revision sessions instead of scrambling the night before.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h3 class="benefit-title">Better Deadline Visibility</h3>
+            <p class="benefit-desc">
+              See every assignment sorted by due date and subject so small lab reports and quizzes never get buried in chat threads.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </div>
+            <h3 class="benefit-title">Centralized Academic Planning</h3>
+            <p class="benefit-desc">
+              Keep timetables, homework, and exam details together—with optional MSL+ Xtra tracking for clubs and part-time shifts.
+            </p>
+          </article>
+        </div>
+
+        <!-- Secondary Audience Clarity Pathway (Addresses HE-05 cleanly without diluting primary hero) -->
+        <div class="audience-callout" aria-label="Audience pathways">
+          <div class="audience-callout-copy">
+            <strong>Primary experience tailored for individual students.</strong>
+            <span>Exploring options for families or institutions? View dedicated pathways without leaving this page.</span>
+          </div>
+          <div class="audience-switcher" role="tablist" aria-label="Audience information">
+            <button type="button" class="audience-chip is-active" role="tab" aria-selected="true" data-audience="students">
+              Students
+            </button>
+            <button type="button" class="audience-chip" role="tab" aria-selected="false" data-audience="parents">
+              Parents
+            </button>
+            <button type="button" class="audience-chip" role="tab" aria-selected="false" data-audience="schools">
+              Schools &amp; Districts
+            </button>
+          </div>
+        </div>
+        <p class="audience-detail-note" id="audience-detail-note" aria-live="polite">
+          <strong>For Students:</strong> Free core planner (up to 5 active tasks) for managing class timetables, assignments, and exams across web, iOS, and Android, with optional MSL+ upgrades.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. FAQ Section (Addresses HE-06: Top items expanded + Expand All toggle + Accessible controls) -->
+    <section class="section section-tinted" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="faq-header-row">
+          <div>
+            <span class="section-eyebrow">FAQ</span>
+            <h2 class="section-title" id="faq-heading">Frequently asked questions</h2>
+            <p class="section-subtitle">
+              Clear answers about schedules, device syncing, and student planning.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            id="faq-toggle-all"
+            aria-pressed="false"
+          >
+            Expand All
+          </button>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <article class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="true"
+                aria-controls="faq-answer-1"
+                id="faq-btn-1"
+              >
+                <span>Is MyStudyLife free for students?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="faq-panel"
+              id="faq-answer-1"
+              role="region"
+              aria-labelledby="faq-btn-1"
+            >
+              <p>
+                Yes. The core student planner is permanently free across web, iOS, and Android for managing timetables, exams, and up to 5 active tasks at a time. An optional paid tier (MSL+) unlocks unlimited tasks, subtasks, repeating tasks, unlimited Scout AI, external calendar sync, Xtra activity tracking, and an ad-free customizable experience.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="true"
+                aria-controls="faq-answer-2"
+                id="faq-btn-2"
+              >
+                <span>Does it support rotating schedules like Week A / Week B?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="faq-panel"
+              id="faq-answer-2"
+              role="region"
+              aria-labelledby="faq-btn-2"
+            >
+              <p>
+                Yes. Timetables support standard weekly schedules as well as rotating cycles (such as Week A/B or Day A/B), block schedules, academic term dates, and holidays.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+                id="faq-btn-3"
+              >
+                <span>Can I access my schedule on both my phone and laptop?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="faq-panel"
+              id="faq-answer-3"
+              role="region"
+              aria-labelledby="faq-btn-3"
+              hidden
+            >
+              <p>
+                Yes. Your account syncs timetables, tasks, and exams across iOS (iPhone and iPad), Android, and web browsers. Two-way syncing with external calendars (Google, Apple, and school iCal feeds) is available through the optional MSL+ plan.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-answer-4"
+                id="faq-btn-4"
+              >
+                <span>How does exam planning work alongside daily tasks?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="faq-panel"
+              id="faq-answer-4"
+              role="region"
+              aria-labelledby="faq-btn-4"
+              hidden
+            >
+              <p>
+                Exam entries store dates, start times, room numbers, and seat allocations alongside countdown timers, helping you pair revision reminders and focus sessions directly with your regular schedule.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-answer-5"
+                id="faq-btn-5"
+              >
+                <span>Can I track extracurriculars or part-time shifts too?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="faq-panel"
+              id="faq-answer-5"
+              role="region"
+              aria-labelledby="faq-btn-5"
+              hidden
+            >
+              <p>
+                Yes. The optional MSL+ subscription includes the Xtra planner for tracking clubs, sports, and part-time shifts alongside your academic timetable so non-academic commitments stay visible.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Final CTA Section (Consistent Hierarchy: HE-07) -->
+    <section class="final-cta-section" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <div class="final-cta-box">
+          <div class="final-cta-copy">
+            <h2 class="final-cta-title" id="final-cta-heading">
+              Start your semester with a calmer, clearer routine.
+            </h2>
+            <p class="final-cta-subtitle">
+              Keep your timetable, assignments, and exam countdowns organized in one student-friendly workspace.
+            </p>
+          </div>
+          <div class="final-cta-actions">
+            <button
+              type="button"
+              class="btn btn-primary btn-lg"
+              data-open-modal="signup"
+            >
+              Get Started Free
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-lg"
+              data-open-modal="signin"
+            >
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand">
+          <img
+            src="assets/logo-mark.svg"
+            alt=""
+            width="32"
+            height="32"
+            class="brand-mark"
+          />
+          <span class="brand-name">MyStudyLife</span>
+        </a>
+        <p class="footer-tagline">
+          A high-fidelity website UI redesign prototype focused on clarity, student usability, and consistent visual hierarchy.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#preview">Product Preview</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#for-students">For Students</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-heading">Product</h3>
+        <ul class="footer-list">
+          <li><a href="#features">Timetable Management</a></li>
+          <li><a href="#features">Assignment Tracking</a></li>
+          <li><a href="#features">Exam Planning</a></li>
+          <li><a href="#features">Study Planning</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-heading">Support</h3>
+        <ul class="footer-list">
+          <li><a href="#faq">FAQ</a></li>
+          <li><button type="button" class="footer-link-btn" data-open-modal="signin">Sign In</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-modal="signup">Create Account</button></li>
+          <li><button type="button" class="footer-link-btn" id="reopen-cookie-btn">Cookie Preferences</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 MyStudyLife Website Redesign Prototype &mdash; UI/UX Internship Task 2 (Thiranex EduTech LLP).</p>
+      <p class="footer-note">Prototype interaction demo; no live account backend connected.</p>
+    </div>
+  </footer>
+
+  <!-- Prototype Action Modal (Simulated Prototype Interaction — No live backend) -->
+  <div
+    class="modal-backdrop"
+    id="prototype-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Simulated Prototype Interaction</span>
+          <h2 class="modal-title" id="modal-title">Get Started Free</h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="modal-close-btn"
+          aria-label="Close modal"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-desc" id="modal-desc">
+        This interactive preview demonstrates the redesigned student onboarding and sign-in entry point. No real account data is submitted.
+      </p>
+
+      <form class="modal-form" id="prototype-form">
+        <label class="form-field">
+          <span>Student Email</span>
+          <input type="email" name="email" placeholder="student@university.edu" required />
+        </label>
+        <label class="form-field" id="term-field">
+          <span>Current Term (Optional)</span>
+          <input type="text" name="term" placeholder="e.g., Fall Semester" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full" id="modal-submit-btn">
+          Continue to Planner Preview
+        </button>
+        <p class="modal-feedback" id="modal-feedback" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
