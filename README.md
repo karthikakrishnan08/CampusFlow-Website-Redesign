@@ -12,3 +12,10 @@ A responsive, high-fidelity SaaS website redesign inspired by **MyStudyLife** (`
 ## Local Preview
 
 Serve the repository root (or `screens/task-2-redesign/`) over any local static HTTP server and open `index.html` in a browser.
+## Live Demo
+
+[View MyStudyLife Website Redesign](https://karthikakrishnan08.github.io/CampusFlow-Website-Redesign/)
+
+## GitHub Repository
+
+[View Source Code on GitHub](https://github.com/karthikakrishnan08/CampusFlow-Website-Redesign)
